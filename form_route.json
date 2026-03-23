@@ -1,0 +1,1514 @@
+[
+  {
+    "id": "0001",
+    "name": "tablet.oral"
+  },
+  {
+    "id": "0002",
+    "name": "tabletmodified-release.oral"
+  },
+  {
+    "id": "0003",
+    "name": "capsule.oral"
+  },
+  {
+    "id": "0004",
+    "name": "pressurizedinhalation.inhalation"
+  },
+  {
+    "id": "0005",
+    "name": "solution.oral"
+  },
+  {
+    "id": "0006",
+    "name": "suspension.oral"
+  },
+  {
+    "id": "0007",
+    "name": "ointment.cutaneous"
+  },
+  {
+    "id": "0008",
+    "name": "cream.cutaneous"
+  },
+  {
+    "id": "0009",
+    "name": "capsulemodified-release.oral"
+  },
+  {
+    "id": "0010",
+    "name": "solutiondrops.ophthalmic"
+  },
+  {
+    "id": "0011",
+    "name": "ointment.ophthalmic"
+  },
+  {
+    "id": "0012",
+    "name": "cream.bathadditive"
+  },
+  {
+    "id": "0013",
+    "name": "ointment.bathadditive"
+  },
+  {
+    "id": "0014",
+    "name": "suspensiondrops.ophthalmic"
+  },
+  {
+    "id": "0015",
+    "name": "suspensiondropsmodified-release.ophthalmic"
+  },
+  {
+    "id": "0016",
+    "name": "tabletgastro-resistant.oral"
+  },
+  {
+    "id": "0017",
+    "name": "capsulegastro-resistant.oral"
+  },
+  {
+    "id": "0018",
+    "name": "tabletbuccal.buccal"
+  },
+  {
+    "id": "0019",
+    "name": "tabletsublingual.oromucosal"
+  },
+  {
+    "id": "0021",
+    "name": "suppository.rectal"
+  },
+  {
+    "id": "0022",
+    "name": "solutioninjection.subcutaneous"
+  },
+  {
+    "id": "0023",
+    "name": "solutioninjection.intramuscular"
+  },
+  {
+    "id": "0024",
+    "name": "solutioninjection.intravenous"
+  },
+  {
+    "id": "0025",
+    "name": "liquidfood.oral"
+  },
+  {
+    "id": "0026",
+    "name": "liquidfood.gastroenteral"
+  },
+  {
+    "id": "0027",
+    "name": "tabletbuccalmodified-release.buccal"
+  },
+  {
+    "id": "0028",
+    "name": "powderinhalation.inhalation"
+  },
+  {
+    "id": "0029",
+    "name": "grocerysolid.oral"
+  },
+  {
+    "id": "0030",
+    "name": "grocerysemisolid.oral"
+  },
+  {
+    "id": "0031",
+    "name": "granulesfoodmix.oral"
+  },
+  {
+    "id": "0032",
+    "name": "powderfoodmix.oral"
+  },
+  {
+    "id": "0033",
+    "name": "medicatedchewing-gum.oromucosal"
+  },
+  {
+    "id": "0034",
+    "name": "patch.transdermal"
+  },
+  {
+    "id": "0035",
+    "name": "cream.rectal"
+  },
+  {
+    "id": "0036",
+    "name": "cream.transdermal"
+  },
+  {
+    "id": "0037",
+    "name": "cream.nasal"
+  },
+  {
+    "id": "0038",
+    "name": "cream.vaginal"
+  },
+  {
+    "id": "0039",
+    "name": "gel.cutaneous"
+  },
+  {
+    "id": "0040",
+    "name": "gel.transdermal"
+  },
+  {
+    "id": "0041",
+    "name": "gel.vaginal"
+  },
+  {
+    "id": "0042",
+    "name": "ointment.nasal"
+  },
+  {
+    "id": "0043",
+    "name": "ointment.rectal"
+  },
+  {
+    "id": "0044",
+    "name": "ointment.transdermal"
+  },
+  {
+    "id": "0045",
+    "name": "pessary.vaginal"
+  },
+  {
+    "id": "0046",
+    "name": "ring.vaginal"
+  },
+  {
+    "id": "0047",
+    "name": "solutiondrops.auricular"
+  },
+  {
+    "id": "0048",
+    "name": "solutiondrops.nasal"
+  },
+  {
+    "id": "0049",
+    "name": "suspensionspray.nasal"
+  },
+  {
+    "id": "0050",
+    "name": "suspensiondrops.auricular"
+  },
+  {
+    "id": "0051",
+    "name": "suspensioninjection.intramuscular"
+  },
+  {
+    "id": "0052",
+    "name": "suspensioninjection.intravenous"
+  },
+  {
+    "id": "0053",
+    "name": "suspensioninjection.subcutaneous"
+  },
+  {
+    "id": "0054",
+    "name": "suspensioninjection.intraarticular"
+  },
+  {
+    "id": "0055",
+    "name": "suspensioninjection.periarticular"
+  },
+  {
+    "id": "0056",
+    "name": "tabletchewable.oral"
+  },
+  {
+    "id": "0057",
+    "name": "solutioninjection.intraarterial"
+  },
+  {
+    "id": "0058",
+    "name": "liquid.cutaneous"
+  },
+  {
+    "id": "0059",
+    "name": "liquidbathadditive.cutaneous"
+  },
+  {
+    "id": "0060",
+    "name": "liquidshampoo.scalp"
+  },
+  {
+    "id": "0061",
+    "name": "suspensioninjection.intralesional"
+  },
+  {
+    "id": "0062",
+    "name": "suspensioninjection.intrabursal"
+  },
+  {
+    "id": "0063",
+    "name": "stick.urethral"
+  },
+  {
+    "id": "0064",
+    "name": "foam.rectal"
+  },
+  {
+    "id": "0065",
+    "name": "implant.subcutaneous"
+  },
+  {
+    "id": "0066",
+    "name": "solution.scalp"
+  },
+  {
+    "id": "0067",
+    "name": "foam.cutaneous"
+  },
+  {
+    "id": "0068",
+    "name": "emulsion.oral"
+  },
+  {
+    "id": "0069",
+    "name": "lozenge.oromucosal"
+  },
+  {
+    "id": "0070",
+    "name": "foam.scalp"
+  },
+  {
+    "id": "0071",
+    "name": "lyophilisate.oromucosal"
+  },
+  {
+    "id": "0072",
+    "name": "solutionnebuliser.inhalation"
+  },
+  {
+    "id": "0073",
+    "name": "solutioninfusion.intravenous"
+  },
+  {
+    "id": "0074",
+    "name": "lyophilisate.oral"
+  },
+  {
+    "id": "0075",
+    "name": "suspensioninhalation.inhalation"
+  },
+  {
+    "id": "0076",
+    "name": "solutiondrops.oral"
+  },
+  {
+    "id": "0077",
+    "name": "solutionenema.rectal"
+  },
+  {
+    "id": "0078",
+    "name": "gel.ophthalmic"
+  },
+  {
+    "id": "0079",
+    "name": "impregnated dressing.cutaneous"
+  },
+  {
+    "id": "0080",
+    "name": "solutioninjection.intracavernous"
+  },
+  {
+    "id": "0081",
+    "name": "intrauterine device.intrauterine"
+  },
+  {
+    "id": "0082",
+    "name": "suspensionnebuliser.inhalation"
+  },
+  {
+    "id": "0083",
+    "name": "emulsion.cutaneous"
+  },
+  {
+    "id": "0084",
+    "name": "suspension.scalp"
+  },
+  {
+    "id": "0085",
+    "name": "emulsionbathadditive.cutaneous"
+  },
+  {
+    "id": "0086",
+    "name": "emulsionwash.cutaneous"
+  },
+  {
+    "id": "0087",
+    "name": "foam.transdermal"
+  },
+  {
+    "id": "0088",
+    "name": "solutionspray.oromucosal"
+  },
+  {
+    "id": "0089",
+    "name": "solutionpaint.cutaneous"
+  },
+  {
+    "id": "0090",
+    "name": "solutionwash.cutaneous"
+  },
+  {
+    "id": "0091",
+    "name": "solutionshampoo.scalp"
+  },
+  {
+    "id": "0092",
+    "name": "suspensionenema.rectal"
+  },
+  {
+    "id": "0093",
+    "name": "solutionspraysublingual.sublingual"
+  },
+  {
+    "id": "0094",
+    "name": "tabletdispersible.oral"
+  },
+  {
+    "id": "0095",
+    "name": "suspension.cutaneous"
+  },
+  {
+    "id": "0096",
+    "name": "emulsion.scalp"
+  },
+  {
+    "id": "0097",
+    "name": "solutionspray.nasal"
+  },
+  {
+    "id": "0098",
+    "name": "solution.cutaneous"
+  },
+  {
+    "id": "0099",
+    "name": "powder.cutaneous"
+  },
+  {
+    "id": "0100",
+    "name": "mouthwash.oromucosal"
+  },
+  {
+    "id": "0101",
+    "name": "gargle.oromucosal"
+  },
+  {
+    "id": "0102",
+    "name": "foamenema.rectal"
+  },
+  {
+    "id": "0103",
+    "name": "gel.oromucosal"
+  },
+  {
+    "id": "0104",
+    "name": "gel.oral"
+  },
+  {
+    "id": "0105",
+    "name": "vapour.oromucosal"
+  },
+  {
+    "id": "0106",
+    "name": "ointment.auricular"
+  },
+  {
+    "id": "0107",
+    "name": "suspension.opthalmic"
+  },
+  {
+    "id": "0108",
+    "name": "suspension.auricular"
+  },
+  {
+    "id": "0109",
+    "name": "solution.auricular"
+  },
+  {
+    "id": "0110",
+    "name": "solutionwash.scalp"
+  },
+  {
+    "id": "0111",
+    "name": "solutionpaint.nail"
+  },
+  {
+    "id": "0112",
+    "name": "solutionbathadditive.cutaneous"
+  },
+  {
+    "id": "0113",
+    "name": "powderspray.cutaneous"
+  },
+  {
+    "id": "0114",
+    "name": "paste.oromucosal"
+  },
+  {
+    "id": "0115",
+    "name": "solutionspray.transdermal"
+  },
+  {
+    "id": "0116",
+    "name": "granules.oral"
+  },
+  {
+    "id": "0117",
+    "name": "solutioninjection.intramuscular-deep"
+  },
+  {
+    "id": "0118",
+    "name": "suspensionshampoo.scalp"
+  },
+  {
+    "id": "0119",
+    "name": "solutioninfusion.subcutaneous"
+  },
+  {
+    "id": "0120",
+    "name": "liquid.oral"
+  },
+  {
+    "id": "0121",
+    "name": "suspensioninjection.intradermal"
+  },
+  {
+    "id": "0122",
+    "name": "solutioninjection.intraperitoneal"
+  },
+  {
+    "id": "0123",
+    "name": "solutioninjection.intrapleural"
+  },
+  {
+    "id": "0124",
+    "name": "pastille.oromucosal"
+  },
+  {
+    "id": "0125",
+    "name": "paint.cutaneous"
+  },
+  {
+    "id": "0126",
+    "name": "solutioninjection.epidural"
+  },
+  {
+    "id": "0127",
+    "name": "solutioninjection.perineural"
+  },
+  {
+    "id": "0129",
+    "name": "gel.rectal"
+  },
+  {
+    "id": "0130",
+    "name": "solutioninjection.intrathecal"
+  },
+  {
+    "id": "0131",
+    "name": "solutionspray.auricular"
+  },
+  {
+    "id": "0132",
+    "name": "gel.dental"
+  },
+  {
+    "id": "0133",
+    "name": "gel.gingival"
+  },
+  {
+    "id": "0134",
+    "name": "solutionspray.dental"
+  },
+  {
+    "id": "0135",
+    "name": "solutionspray.gingival"
+  },
+  {
+    "id": "0136",
+    "name": "vapourinhalation.inhalation"
+  },
+  {
+    "id": "0137",
+    "name": "paste.cutaneous"
+  },
+  {
+    "id": "0138",
+    "name": "stick.cutaneous"
+  },
+  {
+    "id": "0139",
+    "name": "cream.scalp"
+  },
+  {
+    "id": "0140",
+    "name": "solutionspray.cutaneous"
+  },
+  {
+    "id": "0141",
+    "name": "creamshampoo.scalp"
+  },
+  {
+    "id": "0142",
+    "name": "solutionirrigation.cutaneous"
+  },
+  {
+    "id": "0143",
+    "name": "suspension.oromucosal"
+  },
+  {
+    "id": "0144",
+    "name": "liquidspray.oromucosal"
+  },
+  {
+    "id": "0145",
+    "name": "suspensioninjection.intramuscular-deep"
+  },
+  {
+    "id": "0146",
+    "name": "lozenge.oral"
+  },
+  {
+    "id": "0147",
+    "name": "liquidspray.cutaneous"
+  },
+  {
+    "id": "0148",
+    "name": "ointment.gingival"
+  },
+  {
+    "id": "0149",
+    "name": "mouthwash.dental"
+  },
+  {
+    "id": "0150",
+    "name": "solutioninjection.rectal"
+  },
+  {
+    "id": "0151",
+    "name": "solution.vaginal"
+  },
+  {
+    "id": "0152",
+    "name": "liquidpaint.cutaneous"
+  },
+  {
+    "id": "0153",
+    "name": "foam.vaginal"
+  },
+  {
+    "id": "0154",
+    "name": "collodion.cutaneous"
+  },
+  {
+    "id": "0155",
+    "name": "solutioninjection.subconjunctival"
+  },
+  {
+    "id": "0156",
+    "name": "liquid.oromucosal"
+  },
+  {
+    "id": "0157",
+    "name": "gel.scalp"
+  },
+  {
+    "id": "0158",
+    "name": "solutionpaint.oromucosal"
+  },
+  {
+    "id": "0159",
+    "name": "liquid.scalp"
+  },
+  {
+    "id": "0160",
+    "name": "lacquer.cutaneous"
+  },
+  {
+    "id": "0161",
+    "name": "solution.transdermal"
+  },
+  {
+    "id": "0162",
+    "name": "emulsiondrops.oral"
+  },
+  {
+    "id": "0163",
+    "name": "powder.oral"
+  },
+  {
+    "id": "0164",
+    "name": "oil.oral"
+  },
+  {
+    "id": "0165",
+    "name": "capsule.vaginal"
+  },
+  {
+    "id": "0166",
+    "name": "oil.cutaneous"
+  },
+  {
+    "id": "0167",
+    "name": "oil.auricular"
+  },
+  {
+    "id": "0168",
+    "name": "pessary.rectal"
+  },
+  {
+    "id": "0169",
+    "name": "oilbathadditive.cutaneous"
+  },
+  {
+    "id": "0170",
+    "name": "emulsionspray.cutaneous"
+  },
+  {
+    "id": "0171",
+    "name": "emulsionspray.auricular"
+  },
+  {
+    "id": "0172",
+    "name": "oilenema.rectal"
+  },
+  {
+    "id": "0173",
+    "name": "liquiddrops.ophthalmic"
+  },
+  {
+    "id": "0174",
+    "name": "solution.ophthalmic"
+  },
+  {
+    "id": "0175",
+    "name": "gel.urethral"
+  },
+  {
+    "id": "0176",
+    "name": "gasinhalation.inhalation"
+  },
+  {
+    "id": "0177",
+    "name": "paste.oral"
+  },
+  {
+    "id": "0178",
+    "name": "liquidspray.transdermal"
+  },
+  {
+    "id": "0179",
+    "name": "solutioninjection.intraarticular"
+  },
+  {
+    "id": "0180",
+    "name": "emulsioninjection.intravenous"
+  },
+  {
+    "id": "0181",
+    "name": "emulsioninfusion.intravenous"
+  },
+  {
+    "id": "0182",
+    "name": "capsulegastro-resistantmodified-release.oral"
+  },
+  {
+    "id": "0183",
+    "name": "solution.oromucosal"
+  },
+  {
+    "id": "0184",
+    "name": "solution.gingival"
+  },
+  {
+    "id": "0185",
+    "name": "tabletdispersiblegastro-resistant.oral"
+  },
+  {
+    "id": "0186",
+    "name": "solutioninjection.intrabursal"
+  },
+  {
+    "id": "0187",
+    "name": "creamwash.cutaneous"
+  },
+  {
+    "id": "0188",
+    "name": "suspensiondrops.nasal"
+  },
+  {
+    "id": "0189",
+    "name": "liquiddrops.inhalation"
+  },
+  {
+    "id": "0190",
+    "name": "solutioninjection.intravesical"
+  },
+  {
+    "id": "0191",
+    "name": "suspensioninfusion.intravenous"
+  },
+  {
+    "id": "0192",
+    "name": "vapourinhalation.nasal"
+  },
+  {
+    "id": "0193",
+    "name": "granulesgastro-resistant.oral"
+  },
+  {
+    "id": "0194",
+    "name": "poultice.cutaneous"
+  },
+  {
+    "id": "0195",
+    "name": "solutioninfusion.intraarterial"
+  },
+  {
+    "id": "0196",
+    "name": "solutioninfusion.epidural"
+  },
+  {
+    "id": "0197",
+    "name": "stick.transdermal"
+  },
+  {
+    "id": "0198",
+    "name": "liquiddrops.auricular"
+  },
+  {
+    "id": "0199",
+    "name": "suspensiongastro-resistant.oral"
+  },
+  {
+    "id": "0200",
+    "name": "suspensionmodified-release.oral"
+  },
+  {
+    "id": "0201",
+    "name": "solutioninjection.intradermal"
+  },
+  {
+    "id": "0202",
+    "name": "tabletmuco-adhesive.oromucosal"
+  },
+  {
+    "id": "0203",
+    "name": "solutioninjection.intracoronary"
+  },
+  {
+    "id": "0204",
+    "name": "suspension.endotracheopulmonary"
+  },
+  {
+    "id": "0205",
+    "name": "poultice.transdermal"
+  },
+  {
+    "id": "0206",
+    "name": "suspension.gastroenteral"
+  },
+  {
+    "id": "0207",
+    "name": "solutioninjection.intralesional"
+  },
+  {
+    "id": "0208",
+    "name": "solutionirrigation.intravesical"
+  },
+  {
+    "id": "0209",
+    "name": "tabletbuccal.oral"
+  },
+  {
+    "id": "0210",
+    "name": "solutioninjection.endotracheopulmonary"
+  },
+  {
+    "id": "0211",
+    "name": "solutioninjection.intracardiac"
+  },
+  {
+    "id": "0212",
+    "name": "solutionirrigation.intraperitoneal"
+  },
+  {
+    "id": "0213",
+    "name": "homeopathictablet.oral"
+  },
+  {
+    "id": "0214",
+    "name": "homeopathiccream.cutaneous"
+  },
+  {
+    "id": "0215",
+    "name": "homeopathictabletsublingual.sublingual"
+  },
+  {
+    "id": "0216",
+    "name": "homeopathicointment.cutaneous"
+  },
+  {
+    "id": "0217",
+    "name": "homeopathicpillule.oral"
+  },
+  {
+    "id": "0218",
+    "name": "homeopathicpillule.oromucosal"
+  },
+  {
+    "id": "0219",
+    "name": "homeopathictablet.oromucosal"
+  },
+  {
+    "id": "0220",
+    "name": "homeopathiccream.rectal"
+  },
+  {
+    "id": "0221",
+    "name": "homeopathicointment.transdermal"
+  },
+  {
+    "id": "0222",
+    "name": "homeopathicointment.nasal"
+  },
+  {
+    "id": "0223",
+    "name": "homeopathicgranules.gingival"
+  },
+  {
+    "id": "0224",
+    "name": "homeopathiccream.transdermal"
+  },
+  {
+    "id": "0225",
+    "name": "homeopathicpowder.cutaneous"
+  },
+  {
+    "id": "0226",
+    "name": "homeopathicgranules.oral"
+  },
+  {
+    "id": "0227",
+    "name": "granulesgastro-resistantmodified-release.oral"
+  },
+  {
+    "id": "0228",
+    "name": "granulesmodified-release.oral"
+  },
+  {
+    "id": "0229",
+    "name": "homeopathicliquid.cutaneous"
+  },
+  {
+    "id": "0230",
+    "name": "homeopathicliquid.oral"
+  },
+  {
+    "id": "0231",
+    "name": "homeopathicliquid.nasal"
+  },
+  {
+    "id": "0232",
+    "name": "homeopathicliquidspray.cutaneous"
+  },
+  {
+    "id": "0233",
+    "name": "solutioninfusion.intraperitoneal"
+  },
+  {
+    "id": "0234",
+    "name": "paste.dental"
+  },
+  {
+    "id": "0235",
+    "name": "tabletbuccalmodified-releasemuco-adhesive.buccal"
+  },
+  {
+    "id": "0236",
+    "name": "implant.intralesional"
+  },
+  {
+    "id": "0237",
+    "name": "suspensioninjection.intrathecal"
+  },
+  {
+    "id": "0238",
+    "name": "suspensioninfusion.intrathecal"
+  },
+  {
+    "id": "0239",
+    "name": "emulsioninjection.intramuscular"
+  },
+  {
+    "id": "0240",
+    "name": "emulsioninjection.subcutaneous"
+  },
+  {
+    "id": "0241",
+    "name": "Obsolete-solutioninjection.intraventricular"
+  },
+  {
+    "id": "0242",
+    "name": "solution.intrauterine"
+  },
+  {
+    "id": "0243",
+    "name": "liquid.nasal"
+  },
+  {
+    "id": "0244",
+    "name": "tablet.oromucosal"
+  },
+  {
+    "id": "0245",
+    "name": "dispersioninjection.intravenous"
+  },
+  {
+    "id": "0246",
+    "name": "liquid.dental"
+  },
+  {
+    "id": "0247",
+    "name": "suspensioninstillation.intravesical"
+  },
+  {
+    "id": "0248",
+    "name": "solutioninfusion.rectal"
+  },
+  {
+    "id": "0249",
+    "name": "solutioninfusion.perineural"
+  },
+  {
+    "id": "0250",
+    "name": "suspension.intrauterine"
+  },
+  {
+    "id": "0251",
+    "name": "solutionirrigation.intraocular"
+  },
+  {
+    "id": "0252",
+    "name": "solutionirrigation.ocular"
+  },
+  {
+    "id": "0253",
+    "name": "solution.bodycavity"
+  },
+  {
+    "id": "0254",
+    "name": "colloidalsuspensioninjection.intrapleural"
+  },
+  {
+    "id": "0255",
+    "name": "colloidalsuspensioninjection.intraperitoneal"
+  },
+  {
+    "id": "0256",
+    "name": "lyophilisate.sublingual"
+  },
+  {
+    "id": "0257",
+    "name": "gel.gastroenteral"
+  },
+  {
+    "id": "0258",
+    "name": "vaginaldevice.vaginal"
+  },
+  {
+    "id": "0259",
+    "name": "tablet.vaginal"
+  },
+  {
+    "id": "0260",
+    "name": "solution.haemodialysis"
+  },
+  {
+    "id": "0261",
+    "name": "solution.haemofiltration"
+  },
+  {
+    "id": "0262",
+    "name": "solution.intraperitoneal"
+  },
+  {
+    "id": "0263",
+    "name": "solutioninjection.intraocular"
+  },
+  {
+    "id": "0264",
+    "name": "solutioninjection.intraosseous"
+  },
+  {
+    "id": "0265",
+    "name": "solutioninfusion.intrathecal"
+  },
+  {
+    "id": "0266",
+    "name": "strip.ocular"
+  },
+  {
+    "id": "0267",
+    "name": "solutioninjection.intraventricular cardiac"
+  },
+  {
+    "id": "0268",
+    "name": "solutioninjection.intracerebroventricular"
+  },
+  {
+    "id": "0269",
+    "name": "patch.cutaneous"
+  },
+  {
+    "id": "0270",
+    "name": "solutionspray.endosinusial"
+  },
+  {
+    "id": "0271",
+    "name": "solutionspray.endotracheopulmonary"
+  },
+  {
+    "id": "0272",
+    "name": "liquidinstillation.intravesical"
+  },
+  {
+    "id": "0273",
+    "name": "solutioninjection.submucosalrectal"
+  },
+  {
+    "id": "0274",
+    "name": "solution.regionalperfusion"
+  },
+  {
+    "id": "0275",
+    "name": "tabletgastro-resistantmodified-release.oral"
+  },
+  {
+    "id": "0276",
+    "name": "impregnatedcigarette.inhalation"
+  },
+  {
+    "id": "0277",
+    "name": "medicatedplaster.cutaneous"
+  },
+  {
+    "id": "0278",
+    "name": "tabletbuccalmuco-adhesive.buccal"
+  },
+  {
+    "id": "0279",
+    "name": "solutiondropsmodified-release.ophthalmic"
+  },
+  {
+    "id": "0280",
+    "name": "pastille.oral"
+  },
+  {
+    "id": "0281",
+    "name": "system.transdermal"
+  },
+  {
+    "id": "0282",
+    "name": "bladderirrigation.intravesical"
+  },
+  {
+    "id": "0283",
+    "name": "solutioninjection.intravitreal"
+  },
+  {
+    "id": "0284",
+    "name": "tablet.sublingual"
+  },
+  {
+    "id": "0285",
+    "name": "solution.gastroenteral"
+  },
+  {
+    "id": "0286",
+    "name": "deliverysystem.vaginal"
+  },
+  {
+    "id": "0287",
+    "name": "suspensioninjection.epidural"
+  },
+  {
+    "id": "0288",
+    "name": "solution.intravesical"
+  },
+  {
+    "id": "0289",
+    "name": "herbaltea.oral"
+  },
+  {
+    "id": "0290",
+    "name": "solutionskinprick.intraepidermal"
+  },
+  {
+    "id": "0291",
+    "name": "suspensiongastro-resistant.gastroenteral"
+  },
+  {
+    "id": "0292",
+    "name": "implantationsuspension.intralesional"
+  },
+  {
+    "id": "0293",
+    "name": "liquid.intraarterial"
+  },
+  {
+    "id": "0294",
+    "name": "insert.ophthalmic"
+  },
+  {
+    "id": "0295",
+    "name": "gelinjection.subcutaneous"
+  },
+  {
+    "id": "0296",
+    "name": "gelinjection.intramuscular"
+  },
+  {
+    "id": "0297",
+    "name": "implant.intravitreal"
+  },
+  {
+    "id": "0298",
+    "name": "solutionsealant.epilesional"
+  },
+  {
+    "id": "0299",
+    "name": "solutionconcentrate.oral"
+  },
+  {
+    "id": "0300",
+    "name": "solutionintravesical.intravesical"
+  },
+  {
+    "id": "0301",
+    "name": "solutioninstillation.extraamniotic"
+  },
+  {
+    "id": "0302",
+    "name": "liquid.endocervical"
+  },
+  {
+    "id": "0303",
+    "name": "solutioninjection.intracameral"
+  },
+  {
+    "id": "0304",
+    "name": "solutioniontophoresis.iontophoresis"
+  },
+  {
+    "id": "0305",
+    "name": "filmdispersible.oral"
+  },
+  {
+    "id": "0306",
+    "name": "filmbuccal.buccal"
+  },
+  {
+    "id": "0307",
+    "name": "solutioninfusion.intracoronary"
+  },
+  {
+    "id": "0308",
+    "name": "vaginaldeliverysystem.vaginal"
+  },
+  {
+    "id": "0309",
+    "name": "implantationsuspension.intraosseous"
+  },
+  {
+    "id": "0310",
+    "name": "powder.auricular"
+  },
+  {
+    "id": "0311",
+    "name": "solutionirrigation.nasal"
+  },
+  {
+    "id": "0312",
+    "name": "implant.epilesional"
+  },
+  {
+    "id": "0313",
+    "name": "implant.intradiscal"
+  },
+  {
+    "id": "0314",
+    "name": "nasalgel.nasal"
+  },
+  {
+    "id": "0315",
+    "name": "capsulechewable.oral"
+  },
+  {
+    "id": "0316",
+    "name": "solutioninjection.bodycavity"
+  },
+  {
+    "id": "0317",
+    "name": "solutioninjection.endocervical"
+  },
+  {
+    "id": "0318",
+    "name": "suspensioninjectionprolonged-release.subcutaneous"
+  },
+  {
+    "id": "0319",
+    "name": "suspensioninjectionprolonged-release.intramuscular"
+  },
+  {
+    "id": "0320",
+    "name": "solutioninjection.subretinal"
+  },
+  {
+    "id": "0321",
+    "name": "dispersioninfusion.intravenous"
+  },
+  {
+    "id": "0322",
+    "name": "livingtissueequivalent.intraocular"
+  },
+  {
+    "id": "0323",
+    "name": "solutionirrigation.intraarticular"
+  },
+  {
+    "id": "0324",
+    "name": "periodontalinsert.insert"
+  },
+  {
+    "id": "0325",
+    "name": "implantationsuspension.intraarticular"
+  },
+  {
+    "id": "0326",
+    "name": "solutioninjection.intrauterine"
+  },
+  {
+    "id": "0327",
+    "name": "solutioninjection.intratumoral"
+  },
+  {
+    "id": "0328",
+    "name": "solutioninfusion.intracerebroventricular"
+  },
+  {
+    "id": "0329",
+    "name": "solutioninjectionprolonged-release.subcutaneous"
+  },
+  {
+    "id": "0330",
+    "name": "suspension.dental"
+  },
+  {
+    "id": "0331",
+    "name": "solventinjection.intradermal"
+  },
+  {
+    "id": "0332",
+    "name": "solutioninjection.intraglandular"
+  },
+  {
+    "id": "0333",
+    "name": "inhalationsolution.inhalation"
+  },
+  {
+    "id": "0334",
+    "name": "filmsublingual.oromucosal"
+  },
+  {
+    "id": "0335",
+    "name": "dispersioninjection.intramuscular"
+  },
+  {
+    "id": "0336",
+    "name": "solutioninjection.peritumoral"
+  },
+  {
+    "id": "0337",
+    "name": "solutioninjection.peribulbar ocular"
+  },
+  {
+    "id": "0338",
+    "name": "solutioninjection.infiltration"
+  },
+  {
+    "id": "0339",
+    "name": "dispersionnebuliser.inhalation"
+  },
+  {
+    "id": "0340",
+    "name": "dispersioninjection.infiltration"
+  },
+  {
+    "id": "0341",
+    "name": "dispersioninjection.perineural"
+  },
+  {
+    "id": "0342",
+    "name": "solution.linelock"
+  },
+  {
+    "id": "0343",
+    "name": "solutioninjection.intracholangiopancreatic"
+  },
+  {
+    "id": "0344",
+    "name": "solutioncardioplegia.regionalperfusion"
+  },
+  {
+    "id": "0345",
+    "name": "solutionorganpreservation.regionalperfusion"
+  },
+  {
+    "id": "0346",
+    "name": "solutioninjection.submucosal"
+  },
+  {
+    "id": "0347",
+    "name": "gel.intrauterine"
+  },
+  {
+    "id": "0348",
+    "name": "gel.endocervical"
+  },
+  {
+    "id": "0349",
+    "name": "emulsiondrops.ophthalmic"
+  },
+  {
+    "id": "0350",
+    "name": "suspensiondrops.oral"
+  },
+  {
+    "id": "0351",
+    "name": "solutioninfusion.intraputaminal"
+  },
+  {
+    "id": "0352",
+    "name": "ointment.urethral"
+  },
+  {
+    "id": "0353",
+    "name": "implant.implantation"
+  },
+  {
+    "id": "0354",
+    "name": "livingtissueequivalent.implantation"
+  },
+  {
+    "id": "0355",
+    "name": "suspensionintravesical.intravesical"
+  },
+  {
+    "id": "0356",
+    "name": "sealantmatrix.epilesional"
+  },
+  {
+    "id": "0357",
+    "name": "solution.endocervical"
+  },
+  {
+    "id": "0358",
+    "name": "solution.nasal"
+  },
+  {
+    "id": "0359",
+    "name": "liquidwash.cutaneous"
+  },
+  {
+    "id": "0360",
+    "name": "liquid.buccal"
+  },
+  {
+    "id": "0361",
+    "name": "solutioncardioplegia.intraarterial"
+  },
+  {
+    "id": "0362",
+    "name": "solutionbloodfractionmodification.extracorporeal"
+  },
+  {
+    "id": "0363",
+    "name": "intestinalgel.intestinal"
+  },
+  {
+    "id": "0364",
+    "name": "vapourinhalationliquid.inhalation"
+  },
+  {
+    "id": "0365",
+    "name": "vapourinhalationointment.nasal"
+  },
+  {
+    "id": "0366",
+    "name": "vapourinhalationimpregnatedpad.nasal"
+  },
+  {
+    "id": "0367",
+    "name": "vapourinhalationcapsule.nasal"
+  },
+  {
+    "id": "0368",
+    "name": "vapourinhalationemulsion.nasal"
+  },
+  {
+    "id": "0369",
+    "name": "vapourinhalationliquid.nasal"
+  },
+  {
+    "id": "0370",
+    "name": "vapourinhalationsolution.nasal"
+  },
+  {
+    "id": "0371",
+    "name": "dispersioninjectionprolonged-release.infiltration"
+  },
+  {
+    "id": "0372",
+    "name": "dispersioninjectionprolonged-release.perineural"
+  },
+  {
+    "id": "0373",
+    "name": "suspensioninjectionprolonged-release.intramuscular-deep"
+  },
+  {
+    "id": "0374",
+    "name": "dispersioninjection.perilesional"
+  },
+  {
+    "id": "0375",
+    "name": "solution.extracorporeal"
+  },
+  {
+    "id": "0376",
+    "name": "suspensionspray.oromucosal"
+  },
+  {
+    "id": "0377",
+    "name": "liquid.gastroenteral"
+  },
+  {
+    "id": "0378",
+    "name": "tabletchewablemodified-release.oral"
+  },
+  {
+    "id": "0379",
+    "name": "filmsublingual.sublingual"
+  },
+  {
+    "id": "0380",
+    "name": "plasterprovocation.cutaneous"
+  }
+]
