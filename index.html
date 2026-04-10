@@ -109,7 +109,13 @@
         <div class="card shadow-sm">
           <div class="card-body p-4">
           <div class="results-header mb-3">
-            <h2 class="h4 mb-0">Results</h2>
+            <div class="results-title-block">
+              <h2 class="h4 mb-0">Results</h2>
+              <div class="results-tabs" role="tablist" aria-label="Result views">
+                <button class="results-tab is-active" id="results-tab-vmps" type="button" data-results-tab="vmps" role="tab" aria-selected="true">VMPs</button>
+                <button class="results-tab" id="results-tab-bnf" type="button" data-results-tab="bnf" role="tab" aria-selected="false">BNF codes</button>
+              </div>
+            </div>
             <div class="results-toggles">
               <label class="display-toggle">
                 <input type="checkbox" id="show-only-matching-toggle">
@@ -118,15 +124,26 @@
             </div>
           </div>
           <p class="results-summary mb-3" id="results-summary" hidden></p>
-          <div class="table-responsive" id="results-tree-wrap" hidden>
+          <div class="table-responsive" id="results-vmps-wrap" hidden>
             <table class="table results-table align-middle mb-0">
-              <thead id="results-table-head">
+              <thead id="results-vmps-head">
                 <tr>
                   <th scope="col"></th>
-                  <th scope="col" id="form-route-column-header" hidden>Form / Route</th>
+                  <th scope="col">Form / Route</th>
                 </tr>
               </thead>
-              <tbody id="results-tree"></tbody>
+              <tbody id="results-vmps-body"></tbody>
+            </table>
+          </div>
+          <div class="table-responsive" id="results-bnf-wrap" hidden>
+            <table class="table results-table align-middle mb-0">
+              <thead>
+                <tr>
+                  <th scope="col">BNF code</th>
+                  <th scope="col">Name</th>
+                </tr>
+              </thead>
+              <tbody id="results-bnf-body"></tbody>
             </table>
           </div>
           </div>
@@ -144,15 +161,19 @@
       </div>
       <div class="details-modal-body">
         <div class="details-meta" id="details-modal-meta"></div>
-        <div class="details-section">
+        <div class="details-section" id="details-modal-ingredients-section">
           <h3 class="details-section-title">Ingredients</h3>
           <div id="details-modal-ingredients"></div>
         </div>
-        <div class="details-section">
+        <div class="details-section" id="details-modal-form-routes-section">
           <h3 class="details-section-title">Form / Route</h3>
           <div id="details-modal-form-routes"></div>
         </div>
-        <div class="details-section">
+        <div class="details-section" id="details-modal-vmps-section" hidden>
+          <h3 class="details-section-title">VMPs</h3>
+          <ul class="details-vmp-list" id="details-modal-vmps"></ul>
+        </div>
+        <div class="details-section" id="details-modal-amps-section">
           <h3 class="details-section-title">AMPs</h3>
           <ul class="details-amp-list" id="details-modal-amps"></ul>
         </div>

@@ -5,9 +5,11 @@ const state = {
   medicationsById: new Map(),
   ingredientOptions: [],
   formRouteOptions: [],
+  bnfMap: new Map(),
   ingredientMap: new Map(),
   formRouteMap: new Map(),
   display: {
+    resultsTab: "vmps",
     showOnlyMatching: true,
   },
   activeFilterWidget: "ingredient:include",
@@ -38,10 +40,12 @@ const ui = {
   error: document.getElementById("error"),
   filters: document.getElementById("filters"),
   resultsSummary: document.getElementById("results-summary"),
-  resultsTreeWrap: document.getElementById("results-tree-wrap"),
-  resultsTree: document.getElementById("results-tree"),
-  resultsTableHead: document.getElementById("results-table-head"),
-  formRouteColumnHeader: document.getElementById("form-route-column-header"),
+  resultsVmpsWrap: document.getElementById("results-vmps-wrap"),
+  resultsVmpsBody: document.getElementById("results-vmps-body"),
+  resultsVmpsHead: document.getElementById("results-vmps-head"),
+  resultsBnfWrap: document.getElementById("results-bnf-wrap"),
+  resultsBnfBody: document.getElementById("results-bnf-body"),
+  resultsTabs: [...document.querySelectorAll("[data-results-tab]")],
   showOnlyMatchingToggle: document.getElementById("show-only-matching-toggle"),
   addFilterSelect: document.getElementById("add-filter-select"),
   modalBackdrop: document.getElementById("modal-backdrop"),
@@ -49,8 +53,13 @@ const ui = {
   detailsModalClose: document.getElementById("details-modal-close"),
   detailsModalTitle: document.getElementById("details-modal-title"),
   detailsModalMeta: document.getElementById("details-modal-meta"),
+  detailsModalIngredientsSection: document.getElementById("details-modal-ingredients-section"),
   detailsModalIngredients: document.getElementById("details-modal-ingredients"),
+  detailsModalFormRoutesSection: document.getElementById("details-modal-form-routes-section"),
   detailsModalFormRoutes: document.getElementById("details-modal-form-routes"),
+  detailsModalVmpsSection: document.getElementById("details-modal-vmps-section"),
+  detailsModalVmps: document.getElementById("details-modal-vmps"),
+  detailsModalAmpsSection: document.getElementById("details-modal-amps-section"),
   detailsModalAmps: document.getElementById("details-modal-amps"),
   ingredient: {
     includeSearch: document.getElementById("ingredient-include-search"),
@@ -86,6 +95,7 @@ const URL_STATE_KEYS = {
 };
 
 const DISPLAY_STATE_KEYS = {
+  resultsTab: "resultsTab",
   showOnlyMatching: "showOnlyMatching",
 };
 
@@ -133,6 +143,9 @@ function syncUrlFromState(historyMode = "push") {
   if (state.display.showOnlyMatching) {
     params.set(DISPLAY_STATE_KEYS.showOnlyMatching, "1");
   }
+  if (state.display.resultsTab !== "vmps") {
+    params.set(DISPLAY_STATE_KEYS.resultsTab, state.display.resultsTab);
+  }
 
   const query = params.toString();
   const nextUrl = query ? `${window.location.pathname}?${query}` : window.location.pathname;
@@ -150,6 +163,9 @@ function syncUrlFromState(historyMode = "push") {
 
 function hydrateStateFromUrl() {
   const params = new URLSearchParams(window.location.search);
+  if (params.has(DISPLAY_STATE_KEYS.resultsTab)) {
+    state.display.resultsTab = params.get(DISPLAY_STATE_KEYS.resultsTab) === "bnf" ? "bnf" : "vmps";
+  }
   if (params.has(DISPLAY_STATE_KEYS.showOnlyMatching)) {
     state.display.showOnlyMatching = params.get(DISPLAY_STATE_KEYS.showOnlyMatching) !== "0";
   }
@@ -210,6 +226,11 @@ function renderActiveFilters() {
   }
 
   ui.addFilterSelect.disabled = options.length === 0;
+  for (const tab of ui.resultsTabs) {
+    const active = tab.dataset.resultsTab === state.display.resultsTab;
+    tab.classList.toggle("is-active", active);
+    tab.setAttribute("aria-selected", String(active));
+  }
 }
 
 function getFilterSummary(kind, mode) {
@@ -416,6 +437,10 @@ function ingredientNameFor(id) {
   return state.ingredientMap.get(String(id)) || id;
 }
 
+function bnfNameFor(code) {
+  return state.bnfMap.get(String(code)) || "";
+}
+
 function formRouteMarkupFor(record) {
   return blankIfEmpty(record.form_route_id || [], state.formRouteMap);
 }
@@ -544,8 +569,13 @@ function openVmpModal(vmpGroup) {
   metaBits.push(`${vmpGroup.amps.length.toLocaleString()} AMP${vmpGroup.amps.length === 1 ? "" : "s"}`);
   ui.detailsModalMeta.textContent = metaBits.join(" • ");
 
+  ui.detailsModalIngredientsSection.hidden = false;
+  ui.detailsModalFormRoutesSection.hidden = false;
   ui.detailsModalIngredients.innerHTML = ingredientMarkupFor(vmpGroup.vmp);
   ui.detailsModalFormRoutes.innerHTML = formRouteMarkupFor(vmpGroup.vmp);
+  ui.detailsModalVmpsSection.hidden = true;
+  ui.detailsModalAmpsSection.hidden = false;
+  ui.detailsModalVmps.innerHTML = "";
   ui.detailsModalAmps.innerHTML = "";
 
   if (!vmpGroup.amps.length) {
@@ -559,6 +589,54 @@ function openVmpModal(vmpGroup) {
       item.textContent = amp.name;
       ui.detailsModalAmps.appendChild(item);
     }
+  }
+
+  ui.modalBackdrop.hidden = false;
+  ui.detailsModal.hidden = false;
+  ui.detailsModal.setAttribute("aria-hidden", "false");
+  document.body.classList.add("modal-open");
+  ui.detailsModalClose.focus();
+}
+
+function listMarkup(values) {
+  if (!values.length) {
+    return '<span class="empty">None recorded</span>';
+  }
+  return `<span>${values.join(", ")}</span>`;
+}
+
+function openBnfModal(bnfRow) {
+  const vmps = state.vmpRecords
+    .filter((record) => (record.bnf_code || "") === bnfRow.code)
+    .sort((a, b) => a.name.localeCompare(b.name));
+
+  ui.detailsModalTitle.textContent = bnfRow.code;
+  const metaBits = [];
+  if (bnfRow.name) {
+    metaBits.push(bnfRow.name);
+  }
+  metaBits.push(`${vmps.length.toLocaleString()} VMP${vmps.length === 1 ? "" : "s"}`);
+  ui.detailsModalMeta.textContent = metaBits.join(" • ");
+  ui.detailsModalIngredientsSection.hidden = true;
+  ui.detailsModalFormRoutesSection.hidden = true;
+  ui.detailsModalIngredients.innerHTML = "";
+  ui.detailsModalFormRoutes.innerHTML = "";
+  ui.detailsModalVmpsSection.hidden = false;
+  ui.detailsModalAmpsSection.hidden = true;
+  ui.detailsModalVmps.innerHTML = "";
+  ui.detailsModalAmps.innerHTML = "";
+
+  for (const vmp of vmps) {
+    const ingredientsMarkup = blankIfEmpty(vmp.ingredient_id || [], state.ingredientMap);
+    const formRoutesMarkup = blankIfEmpty(vmp.form_route_id || [], state.formRouteMap);
+    const item = document.createElement("li");
+    item.className = "details-vmp-item";
+    item.innerHTML = `
+      <div class="details-vmp-name">${vmp.name}</div>
+      ${ingredientsMarkup ? `<div class="details-vmp-meta"><strong>Ingredients:</strong> ${ingredientsMarkup}</div>` : ""}
+      ${formRoutesMarkup ? `<div class="details-vmp-meta"><strong>Form / Route:</strong> ${formRoutesMarkup}</div>` : ""}
+    `;
+    ui.detailsModalVmps.appendChild(item);
   }
 
   ui.modalBackdrop.hidden = false;
@@ -624,6 +702,83 @@ function createIngredientRow(group) {
   return row;
 }
 
+function buildBnfRows(tree) {
+  const rows = new Map();
+
+  for (const group of tree) {
+    for (const vmpGroup of group.vmps) {
+      const code = vmpGroup.vmp.bnf_code || "";
+      if (!code) {
+        continue;
+      }
+
+      let row = rows.get(code);
+      if (!row) {
+        row = {
+          code,
+          name: bnfNameFor(code),
+          hasMatch: false,
+          hasExcluded: false,
+          hasUnmatched: false,
+          vmps: new Set(),
+          amps: new Set(),
+          ingredientIds: new Set(),
+          formRouteIds: new Set(),
+        };
+        rows.set(code, row);
+      }
+
+      row.vmps.add(vmpGroup.vmp);
+      for (const amp of vmpGroup.amps) {
+        row.amps.add(amp);
+      }
+      for (const id of vmpGroup.vmp.ingredient_id || []) {
+        row.ingredientIds.add(String(id));
+      }
+      for (const id of vmpGroup.vmp.form_route_id || []) {
+        row.formRouteIds.add(String(id));
+      }
+
+      if (isMatchingVmpGroup(vmpGroup)) {
+        row.hasMatch = true;
+      } else if (vmpGroup.ingredientExcluded || vmpGroup.formRouteExcluded) {
+        row.hasExcluded = true;
+      } else {
+        row.hasUnmatched = true;
+      }
+    }
+  }
+
+  return [...rows.values()].sort((a, b) => a.code.localeCompare(b.code));
+}
+
+function createBnfRow(bnfRow) {
+  const row = document.createElement("tr");
+  row.className = "result-row";
+
+  if (!bnfRow.hasMatch && bnfRow.hasExcluded && !bnfRow.hasUnmatched) {
+    row.classList.add("is-excluded");
+  } else if (!bnfRow.hasMatch) {
+    row.classList.add("is-unmatched");
+  }
+
+  const codeCell = document.createElement("td");
+  codeCell.className = "result-name-cell";
+  const trigger = document.createElement("button");
+  trigger.type = "button";
+  trigger.className = "result-row-button";
+  trigger.textContent = bnfRow.code;
+  trigger.addEventListener("click", () => openBnfModal(bnfRow));
+  codeCell.appendChild(trigger);
+  row.appendChild(codeCell);
+
+  const nameCell = document.createElement("td");
+  nameCell.className = "result-form-route-cell";
+  nameCell.textContent = bnfRow.name;
+  row.appendChild(nameCell);
+  return row;
+}
+
 function isMatchingVmpGroup(vmpGroup) {
   return !vmpGroup.ingredientExcluded
     && !vmpGroup.formRouteExcluded
@@ -635,13 +790,14 @@ function isMatchingIngredientGroup(group) {
 }
 
 function renderResults() {
-  ui.resultsTree.innerHTML = "";
-  ui.formRouteColumnHeader.hidden = false;
-  ui.resultsTableHead.hidden = false;
+  ui.resultsVmpsBody.innerHTML = "";
+  ui.resultsBnfBody.innerHTML = "";
+  ui.resultsVmpsHead.hidden = false;
 
   if (!hasActiveFilters()) {
     ui.resultsSummary.hidden = true;
-    ui.resultsTreeWrap.hidden = true;
+    ui.resultsVmpsWrap.hidden = true;
+    ui.resultsBnfWrap.hidden = true;
     return;
   }
 
@@ -649,14 +805,21 @@ function renderResults() {
     .filter(matchesVmp)
     .sort((a, b) => a.name.localeCompare(b.name));
   ui.resultsSummary.hidden = false;
-  ui.resultsTreeWrap.hidden = false;
+  ui.resultsVmpsWrap.hidden = state.display.resultsTab !== "vmps";
+  ui.resultsBnfWrap.hidden = state.display.resultsTab !== "bnf";
 
   if (!matches.length) {
-    ui.resultsSummary.textContent = "0 matches";
+    ui.resultsSummary.textContent = state.display.resultsTab === "bnf" ? "0 BNF codes" : "0 matches";
     const row = document.createElement("tr");
-      row.innerHTML = '<td colspan="2" class="empty py-3">No medications match the current filters.</td>';
-      ui.resultsTree.appendChild(row);
-      return;
+    row.innerHTML = state.display.resultsTab === "bnf"
+      ? '<td class="empty py-3">No BNF codes match the current filters.</td>'
+      : '<td colspan="2" class="empty py-3">No medications match the current filters.</td>';
+    if (state.display.resultsTab === "bnf") {
+      ui.resultsBnfBody.appendChild(row);
+    } else {
+      ui.resultsVmpsBody.appendChild(row);
+    }
+    return;
   }
 
   const tree = buildResultTree(matches);
@@ -669,7 +832,22 @@ function renderResults() {
       return groupTotal + (isMatchingVmpGroup(vmpGroup) ? vmpGroup.amps.length : 0);
     }, 0);
   }, 0);
-  ui.resultsSummary.textContent = `${matchingGroups.length.toLocaleString()} ingredient group${matchingGroups.length === 1 ? "" : "s"} • ${vmpCount.toLocaleString()} VMP${vmpCount === 1 ? "" : "s"} • ${ampCount.toLocaleString()} AMP${ampCount === 1 ? "" : "s"}`;
+  const bnfRows = buildBnfRows(tree);
+  const matchingBnfCount = bnfRows.filter((row) => row.hasMatch).length;
+
+  ui.resultsSummary.textContent = `${matchingBnfCount.toLocaleString()} BNF code${matchingBnfCount === 1 ? "" : "s"} / ${vmpCount.toLocaleString()} VMP${vmpCount === 1 ? "" : "s"} / ${ampCount.toLocaleString()} AMP${ampCount === 1 ? "" : "s"}`;
+
+  if (state.display.resultsTab === "bnf") {
+    const fragment = document.createDocumentFragment();
+    for (const bnfRow of bnfRows) {
+      if (state.display.showOnlyMatching && !bnfRow.hasMatch) {
+        continue;
+      }
+      fragment.appendChild(createBnfRow(bnfRow));
+    }
+    ui.resultsBnfBody.appendChild(fragment);
+    return;
+  }
 
   const fragment = document.createDocumentFragment();
   for (const group of tree) {
@@ -686,7 +864,7 @@ function renderResults() {
     }
   }
 
-  ui.resultsTree.appendChild(fragment);
+  ui.resultsVmpsBody.appendChild(fragment);
 }
 
 function wireEvents() {
@@ -726,6 +904,15 @@ function wireEvents() {
     state.display.showOnlyMatching = ui.showOnlyMatchingToggle.checked;
     renderResults();
     syncUrlFromState();
+  });
+
+  ui.resultsTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      state.display.resultsTab = tab.dataset.resultsTab;
+      renderActiveFilters();
+      renderResults();
+      syncUrlFromState();
+    });
   });
 
   ui.addFilterSelect.addEventListener("change", (event) => {
@@ -784,10 +971,11 @@ function normalizeMedicationRecords(payload) {
 
 async function init() {
   try {
-    const [medications, ingredients, formRoutes] = await Promise.all([
+    const [medications, ingredients, formRoutes, bnfCodes] = await Promise.all([
       loadJson("./medication.json"),
       loadJson("./ingredient.json"),
       loadJson("./form_route.json"),
+      loadJson("./bnf.json"),
     ]);
 
     state.vmps = normalizeMedicationRecords(medications);
@@ -808,12 +996,12 @@ async function init() {
     state.formRouteOptions = formRoutes
       .map((item) => ({ id: String(item.id), name: item.name, search: normalizeText(item.name) }))
       .sort((a, b) => a.name.localeCompare(b.name));
+    state.bnfMap = new Map(bnfCodes.map((item) => [String(item.code), item.name]));
 
     state.ingredientMap = new Map(state.ingredientOptions.map((item) => [item.id, item.name]));
     state.formRouteMap = new Map(state.formRouteOptions.map((item) => [item.id, item.name]));
-    ui.showOnlyMatchingToggle.checked = state.display.showOnlyMatching;
-
     hydrateStateFromUrl();
+    ui.showOnlyMatchingToggle.checked = state.display.showOnlyMatching;
     updateDerivedState();
     if (state.activeFilterWidget && !state.activeFilters[state.activeFilterWidget]) {
       state.activeFilterWidget = getVisibleFilterKeys()[0] || "";
