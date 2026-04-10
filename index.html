@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>dm+d VMP Browser</title>
+  <title>dm+d Medication Browser</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
   <div class="container-xxl py-4">
-    <h1 class="h2 mb-4">Search for VMPs by ingredient and form/route</h1>
+    <h1 class="h2 mb-4">Search for medications by ingredient and form/route</h1>
 
     <div class="row g-4 align-items-start">
       <section class="col-12 col-xl-4">
@@ -21,79 +21,85 @@
           <div class="alert alert-danger d-none mb-4" id="error"></div>
 
           <div class="d-grid gap-3" id="filters" hidden>
-            <details class="filter-group" data-kind="ingredient">
+            <div class="filter-stack">
+            <details class="filter-group" id="filter-ingredient-include" open>
               <summary class="filter-header p-3">
-                <div class="d-grid gap-2">
+                <div class="filter-heading-row">
                   <h3 class="h5 mb-0">Ingredients</h3>
-                  <div class="d-grid gap-2">
-                    <div class="d-grid gap-1">
-                      <span class="filter-summary-label" id="ingredient-include-label">Include</span>
-                      <div class="chip-list" id="ingredient-include-chips"></div>
-                    </div>
-                    <div class="d-grid gap-1">
-                      <span class="filter-summary-label" id="ingredient-exclude-label">Exclude</span>
-                      <div class="chip-list" id="ingredient-exclude-chips"></div>
-                    </div>
-                  </div>
                 </div>
+                <div class="filter-summary-values" id="summary-ingredient-include"></div>
                 <div class="filter-toggle-row" aria-hidden="true">
-                  <span class="filter-toggle-label filter-toggle-label-closed">Show options</span>
-                  <span class="filter-toggle-label filter-toggle-label-open">Hide options</span>
                   <span class="filter-caret">&#9656;</span>
                 </div>
               </summary>
-              <div class="p-3 d-grid gap-3">
-                <div>
-                  <label class="form-label text-uppercase fw-semibold small text-secondary-emphasis" for="ingredient-search">Search ingredients</label>
-                  <input class="form-control" id="ingredient-search" type="search" placeholder="Type to filter the ingredient list">
-                </div>
-                <div>
-                  <label class="form-label text-uppercase fw-semibold small text-secondary-emphasis" for="ingredient-picker">Available ingredients</label>
-                  <select class="form-select" id="ingredient-picker" multiple size="8"></select>
-                </div>
-                <div class="d-flex flex-wrap gap-2">
-                  <button class="btn btn-success" type="button" data-action="include" data-kind="ingredient">Add to include</button>
-                  <button class="btn btn-outline-secondary" type="button" data-action="exclude" data-kind="ingredient">Add to exclude</button>
-                </div>
+              <div class="p-3">
+                <label class="form-label text-uppercase fw-semibold small text-secondary-emphasis" for="ingredient-include-search">Ingredient inclusion</label>
+                <input class="form-control mb-2" id="ingredient-include-search" type="search" placeholder="Search ingredient list">
+                <select class="form-select" id="ingredient-include-picker" size="8" multiple></select>
               </div>
             </details>
 
-            <details class="filter-group" data-kind="formRoute">
+            <details class="filter-group" id="filter-ingredient-exclude" hidden>
               <summary class="filter-header p-3">
-                <div class="d-grid gap-2">
-                  <h3 class="h5 mb-0">Form / Route</h3>
-                  <div class="d-grid gap-2">
-                    <div class="d-grid gap-1">
-                      <span class="filter-summary-label" id="formRoute-include-label">Include</span>
-                      <div class="chip-list" id="formRoute-include-chips"></div>
-                    </div>
-                    <div class="d-grid gap-1">
-                      <span class="filter-summary-label" id="formRoute-exclude-label">Exclude</span>
-                      <div class="chip-list" id="formRoute-exclude-chips"></div>
-                    </div>
-                  </div>
+                <div class="filter-heading-row">
+                  <h3 class="h5 mb-0">Ingredients (excluded)</h3>
+                  <button class="filter-remove" type="button" data-remove-filter="ingredient:exclude" aria-label="Remove Ingredients (excluded) filter">×</button>
                 </div>
+                <div class="filter-summary-values" id="summary-ingredient-exclude"></div>
                 <div class="filter-toggle-row" aria-hidden="true">
-                  <span class="filter-toggle-label filter-toggle-label-closed">Show options</span>
-                  <span class="filter-toggle-label filter-toggle-label-open">Hide options</span>
                   <span class="filter-caret">&#9656;</span>
                 </div>
               </summary>
-              <div class="p-3 d-grid gap-3">
-                <div>
-                  <label class="form-label text-uppercase fw-semibold small text-secondary-emphasis" for="form-route-search">Search form/routes</label>
-                  <input class="form-control" id="form-route-search" type="search" placeholder="Type to filter the form/route list">
-                </div>
-                <div>
-                  <label class="form-label text-uppercase fw-semibold small text-secondary-emphasis" for="form-route-picker">Available form/routes</label>
-                  <select class="form-select" id="form-route-picker" multiple size="8"></select>
-                </div>
-                <div class="d-flex flex-wrap gap-2">
-                  <button class="btn btn-success" type="button" data-action="include" data-kind="formRoute">Add to include</button>
-                  <button class="btn btn-outline-secondary" type="button" data-action="exclude" data-kind="formRoute">Add to exclude</button>
-                </div>
+              <div class="p-3">
+                <label class="form-label text-uppercase fw-semibold small text-secondary-emphasis" for="ingredient-exclude-search">Ingredient exclusion</label>
+                <input class="form-control mb-2" id="ingredient-exclude-search" type="search" placeholder="Search ingredient list">
+                <select class="form-select" id="ingredient-exclude-picker" size="8" multiple></select>
               </div>
             </details>
+
+            <details class="filter-group" id="filter-formRoute-include" hidden>
+              <summary class="filter-header p-3">
+                <div class="filter-heading-row">
+                  <h3 class="h5 mb-0">Form/routes</h3>
+                  <button class="filter-remove" type="button" data-remove-filter="formRoute:include" aria-label="Remove Form/routes filter">×</button>
+                </div>
+                <div class="filter-summary-values" id="summary-formRoute-include"></div>
+                <div class="filter-toggle-row" aria-hidden="true">
+                  <span class="filter-caret">&#9656;</span>
+                </div>
+              </summary>
+              <div class="p-3">
+                <label class="form-label text-uppercase fw-semibold small text-secondary-emphasis" for="form-route-include-search">Form / route inclusion</label>
+                <input class="form-control mb-2" id="form-route-include-search" type="search" placeholder="Search form/route list">
+                <select class="form-select" id="form-route-include-picker" size="8" multiple></select>
+              </div>
+            </details>
+
+            <details class="filter-group" id="filter-formRoute-exclude" hidden>
+              <summary class="filter-header p-3">
+                <div class="filter-heading-row">
+                  <h3 class="h5 mb-0">Form/routes (excluded)</h3>
+                  <button class="filter-remove" type="button" data-remove-filter="formRoute:exclude" aria-label="Remove Form/routes (excluded) filter">×</button>
+                </div>
+                <div class="filter-summary-values" id="summary-formRoute-exclude"></div>
+                <div class="filter-toggle-row" aria-hidden="true">
+                  <span class="filter-caret">&#9656;</span>
+                </div>
+              </summary>
+              <div class="p-3">
+                <label class="form-label text-uppercase fw-semibold small text-secondary-emphasis" for="form-route-exclude-search">Form / route exclusion</label>
+                <input class="form-control mb-2" id="form-route-exclude-search" type="search" placeholder="Search form/route list">
+                <select class="form-select" id="form-route-exclude-picker" size="8" multiple></select>
+              </div>
+            </details>
+
+            <div class="filter-add-row">
+              <label class="form-label text-uppercase fw-semibold small text-secondary-emphasis mb-1" for="add-filter-select">Add filter</label>
+              <select class="form-select" id="add-filter-select">
+                <option value="">Choose a filter…</option>
+              </select>
+            </div>
+            </div>
           </div>
           </div>
         </div>
@@ -102,22 +108,55 @@
       <section class="col-12 col-xl-8">
         <div class="card shadow-sm">
           <div class="card-body p-4">
-          <h2 class="h4 mb-3">Results</h2>
+          <div class="results-header mb-3">
+            <h2 class="h4 mb-0">Results</h2>
+            <div class="results-toggles">
+              <label class="display-toggle">
+                <input type="checkbox" id="show-only-matching-toggle">
+                <span>Show only matching</span>
+              </label>
+            </div>
+          </div>
           <p class="results-summary mb-3" id="results-summary" hidden></p>
-          <div class="table-wrap" id="results-table-wrap" hidden>
-            <table class="table table-sm align-middle mb-0">
-              <thead>
+          <div class="table-responsive" id="results-tree-wrap" hidden>
+            <table class="table results-table align-middle mb-0">
+              <thead id="results-table-head">
                 <tr>
-                  <th>Name</th>
-                  <th>Ingredients</th>
-                  <th>Form / Route</th>
+                  <th scope="col"></th>
+                  <th scope="col" id="form-route-column-header" hidden>Form / Route</th>
                 </tr>
               </thead>
-              <tbody id="results-body"></tbody>
+              <tbody id="results-tree"></tbody>
             </table>
+          </div>
           </div>
         </div>
       </section>
+    </div>
+  </div>
+
+  <div class="modal-backdrop-custom" id="modal-backdrop" hidden></div>
+  <div class="details-modal" id="details-modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="details-modal-title">
+    <div class="details-modal-dialog">
+      <div class="details-modal-header">
+        <h2 class="h4 mb-0" id="details-modal-title"></h2>
+        <button class="btn-close" type="button" id="details-modal-close" aria-label="Close"></button>
+      </div>
+      <div class="details-modal-body">
+        <div class="details-meta" id="details-modal-meta"></div>
+        <div class="details-section">
+          <h3 class="details-section-title">Ingredients</h3>
+          <div id="details-modal-ingredients"></div>
+        </div>
+        <div class="details-section">
+          <h3 class="details-section-title">Form / Route</h3>
+          <div id="details-modal-form-routes"></div>
+        </div>
+        <div class="details-section">
+          <h3 class="details-section-title">AMPs</h3>
+          <ul class="details-amp-list" id="details-modal-amps"></ul>
+        </div>
+      </div>
     </div>
   </div>
 

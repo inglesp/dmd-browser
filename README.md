@@ -1,6 +1,6 @@
-# dm+d VMP Browser
+# dm+d Medication Browser
 
-Static browser for dm+d VMPs, filtered by ingredient and form/route.
+Static browser for dm+d medications, filtered by ingredient and form/route.
 
 ## Local use
 
@@ -25,6 +25,6 @@ To publish as a static site with GitHub Pages:
 The published site must include:
 
 - `index.html`
-- `vmp.json`
+- `medication.json`
 - `ingredient.json`
 - `form_route.json`
