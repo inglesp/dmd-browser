@@ -174,8 +174,8 @@ function syncUrlFromState(historyMode = "push") {
     }
   }
 
-  if (state.display.showOnlyMatching) {
-    params.set(DISPLAY_STATE_KEYS.showOnlyMatching, "1");
+  if (!state.display.showOnlyMatching) {
+    params.set(DISPLAY_STATE_KEYS.showOnlyMatching, "0");
   }
   if (state.display.resultsTab !== "vmps") {
     params.set(DISPLAY_STATE_KEYS.resultsTab, state.display.resultsTab);
@@ -211,9 +211,8 @@ function hydrateStateFromUrl() {
   if (params.has(DISPLAY_STATE_KEYS.resultsTab)) {
     state.display.resultsTab = params.get(DISPLAY_STATE_KEYS.resultsTab) === "bnf" ? "bnf" : "vmps";
   }
-  if (params.has(DISPLAY_STATE_KEYS.showOnlyMatching)) {
-    state.display.showOnlyMatching = params.get(DISPLAY_STATE_KEYS.showOnlyMatching) !== "0";
-  }
+  state.display.showOnlyMatching = !params.has(DISPLAY_STATE_KEYS.showOnlyMatching)
+    || params.get(DISPLAY_STATE_KEYS.showOnlyMatching) !== "0";
 
   for (const kind of FILTER_KINDS) {
     const allowedIds = getAllowedIds(kind);
