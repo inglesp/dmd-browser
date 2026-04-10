@@ -1,12 +1,25 @@
+const FILTER_KINDS = ["ingredient", "vtm", "formRoute"];
+const FILTER_MODES = ["include", "exclude"];
+const FILTER_KEYS_IN_ORDER = [
+  "ingredient:include",
+  "ingredient:exclude",
+  "vtm:include",
+  "vtm:exclude",
+  "formRoute:include",
+  "formRoute:exclude",
+];
+
 const state = {
   vmps: [],
   vmpRecords: [],
   ampsByVmpId: new Map(),
   medicationsById: new Map(),
   ingredientOptions: [],
+  vtmOptions: [],
   formRouteOptions: [],
   bnfMap: new Map(),
   ingredientMap: new Map(),
+  vtmMap: new Map(),
   formRouteMap: new Map(),
   display: {
     resultsTab: "vmps",
@@ -16,15 +29,22 @@ const state = {
   activeFilters: {
     "ingredient:include": true,
     "ingredient:exclude": false,
+    "vtm:include": false,
+    "vtm:exclude": false,
     "formRoute:include": false,
     "formRoute:exclude": false,
   },
   derived: {
     availableIngredientExcludeOptions: [],
+    availableVtmExcludeOptions: [],
     availableFormRouteOptions: [],
   },
   selected: {
     ingredient: {
+      include: new Set(),
+      exclude: new Set(),
+    },
+    vtm: {
       include: new Set(),
       exclude: new Set(),
     },
@@ -71,6 +91,16 @@ const ui = {
     includeSummary: document.getElementById("summary-ingredient-include"),
     excludeSummary: document.getElementById("summary-ingredient-exclude"),
   },
+  vtm: {
+    includeSearch: document.getElementById("vtm-include-search"),
+    includePicker: document.getElementById("vtm-include-picker"),
+    excludeSearch: document.getElementById("vtm-exclude-search"),
+    excludePicker: document.getElementById("vtm-exclude-picker"),
+    includeGroup: document.getElementById("filter-vtm-include"),
+    excludeGroup: document.getElementById("filter-vtm-exclude"),
+    includeSummary: document.getElementById("summary-vtm-include"),
+    excludeSummary: document.getElementById("summary-vtm-exclude"),
+  },
   formRoute: {
     includeSearch: document.getElementById("form-route-include-search"),
     includePicker: document.getElementById("form-route-include-picker"),
@@ -87,6 +117,10 @@ const URL_STATE_KEYS = {
   ingredient: {
     include: "includeIngredient",
     exclude: "excludeIngredient",
+  },
+  vtm: {
+    include: "includeVtm",
+    exclude: "excludeVtm",
   },
   formRoute: {
     include: "includeFormRoute",
@@ -112,23 +146,23 @@ function isFilterActive(kind, mode) {
 }
 
 function getVisibleFilterKeys() {
-  return [
-    "ingredient:include",
-    "ingredient:exclude",
-    "formRoute:include",
-    "formRoute:exclude",
-  ].filter((key) => state.activeFilters[key]);
+  return FILTER_KEYS_IN_ORDER.filter((key) => state.activeFilters[key]);
 }
 
 function getAllowedIds(kind) {
-  return new Set((kind === "ingredient" ? state.ingredientOptions : state.formRouteOptions).map((item) => item.id));
+  const options = kind === "ingredient"
+    ? state.ingredientOptions
+    : kind === "vtm"
+      ? state.vtmOptions
+      : state.formRouteOptions;
+  return new Set(options.map((item) => item.id));
 }
 
 function syncUrlFromState(historyMode = "push") {
   const params = new URLSearchParams();
 
-  for (const kind of ["ingredient", "formRoute"]) {
-    for (const mode of ["include", "exclude"]) {
+  for (const kind of FILTER_KINDS) {
+    for (const mode of FILTER_MODES) {
       if (!isFilterActive(kind, mode)) {
         continue;
       }
@@ -163,6 +197,17 @@ function syncUrlFromState(historyMode = "push") {
 
 function hydrateStateFromUrl() {
   const params = new URLSearchParams(window.location.search);
+  state.display.resultsTab = "vmps";
+  state.display.showOnlyMatching = true;
+  state.activeFilters = {
+    "ingredient:include": true,
+    "ingredient:exclude": false,
+    "vtm:include": false,
+    "vtm:exclude": false,
+    "formRoute:include": false,
+    "formRoute:exclude": false,
+  };
+
   if (params.has(DISPLAY_STATE_KEYS.resultsTab)) {
     state.display.resultsTab = params.get(DISPLAY_STATE_KEYS.resultsTab) === "bnf" ? "bnf" : "vmps";
   }
@@ -170,9 +215,9 @@ function hydrateStateFromUrl() {
     state.display.showOnlyMatching = params.get(DISPLAY_STATE_KEYS.showOnlyMatching) !== "0";
   }
 
-  for (const kind of ["ingredient", "formRoute"]) {
+  for (const kind of FILTER_KINDS) {
     const allowedIds = getAllowedIds(kind);
-    for (const mode of ["include", "exclude"]) {
+    for (const mode of FILTER_MODES) {
       const key = URL_STATE_KEYS[kind][mode];
       const target = state.selected[kind][mode];
       target.clear();
@@ -196,12 +241,13 @@ function hydrateStateFromUrl() {
 
 function updateDerivedState() {
   state.derived.availableIngredientExcludeOptions = getAvailableIngredientExcludeOptions();
+  state.derived.availableVtmExcludeOptions = getAvailableVtmExcludeOptions();
   state.derived.availableFormRouteOptions = getAvailableFormRouteOptions();
 }
 
 function renderActiveFilters() {
-  for (const kind of ["ingredient", "formRoute"]) {
-    for (const mode of ["include", "exclude"]) {
+  for (const kind of FILTER_KINDS) {
+    for (const mode of FILTER_MODES) {
       const visible = isFilterActive(kind, mode);
       const group = ui[kind][`${mode}Group`];
       group.hidden = !visible;
@@ -212,7 +258,10 @@ function renderActiveFilters() {
   }
 
   const options = [
+    { value: "ingredient:include", label: "Ingredients" },
     { value: "ingredient:exclude", label: "Ingredients (excluded)" },
+    { value: "vtm:include", label: "VTM" },
+    { value: "vtm:exclude", label: "VTM (excluded)" },
     { value: "formRoute:include", label: "Form/routes" },
     { value: "formRoute:exclude", label: "Form/routes (excluded)" },
   ].filter((option) => !state.activeFilters[option.value]);
@@ -234,7 +283,11 @@ function renderActiveFilters() {
 }
 
 function getFilterSummary(kind, mode) {
-  const map = kind === "ingredient" ? state.ingredientMap : state.formRouteMap;
+  const map = kind === "ingredient"
+    ? state.ingredientMap
+    : kind === "vtm"
+      ? state.vtmMap
+      : state.formRouteMap;
   const values = [...state.selected[kind][mode]]
     .map((id) => map.get(id) || id)
     .sort((a, b) => a.localeCompare(b));
@@ -264,10 +317,12 @@ function toggleFilterWidget(kind, mode) {
 function updateViewFromState(syncUrl = true, changedKind = null, historyMode = "push") {
   renderActiveFilters();
 
-  if (!changedKind || changedKind === "ingredient") {
+  if (!changedKind || changedKind === "ingredient" || changedKind === "vtm") {
     updateDerivedState();
     renderPicker("ingredient", "include");
     renderPicker("ingredient", "exclude");
+    renderPicker("vtm", "include");
+    renderPicker("vtm", "exclude");
     renderPicker("formRoute", "include");
     renderPicker("formRoute", "exclude");
   } else if (changedKind === "formRoute") {
@@ -276,6 +331,8 @@ function updateViewFromState(syncUrl = true, changedKind = null, historyMode = "
   } else {
     renderPicker("ingredient", "include");
     renderPicker("ingredient", "exclude");
+    renderPicker("vtm", "include");
+    renderPicker("vtm", "exclude");
     renderPicker("formRoute", "include");
     renderPicker("formRoute", "exclude");
   }
@@ -296,14 +353,7 @@ function createOptionElement(option) {
 
 function renderPicker(kind, mode) {
   const config = ui[kind];
-  let options;
-  if (kind === "ingredient" && mode === "exclude") {
-    options = state.derived.availableIngredientExcludeOptions;
-  } else if (kind === "ingredient") {
-    options = state.ingredientOptions;
-  } else {
-    options = state.derived.availableFormRouteOptions;
-  }
+  const options = getPickerOptions(kind, mode);
   const searchTerm = normalizeText(config[`${mode}Search`].value);
   const picker = config[`${mode}Picker`];
   picker.innerHTML = "";
@@ -326,19 +376,45 @@ function renderPicker(kind, mode) {
   picker.appendChild(fragment);
 }
 
+function getPickerOptions(kind, mode) {
+  if (kind === "ingredient" && mode === "exclude") {
+    return state.derived.availableIngredientExcludeOptions;
+  }
+  if (kind === "vtm" && mode === "exclude") {
+    return state.derived.availableVtmExcludeOptions;
+  }
+  if (kind === "formRoute") {
+    return state.derived.availableFormRouteOptions;
+  }
+  if (kind === "ingredient") {
+    return state.ingredientOptions;
+  }
+  return state.vtmOptions;
+}
+
+function idsForKind(record, kind) {
+  if (kind === "ingredient") {
+    return record.ingredient_id || [];
+  }
+  if (kind === "vtm") {
+    return record.vtm_id == null ? [] : [record.vtm_id];
+  }
+  return record.form_route_id || [];
+}
+
 function getAvailableIngredientExcludeOptions() {
   const availableIds = new Set(state.selected.ingredient.exclude);
 
   for (const record of state.vmpRecords) {
-    if (!matchesIncludeDimension(record.ingredient_id || [], "ingredient")) {
+    if (!matchesVmp(record)) {
       continue;
     }
 
-    if (!matchesIncludeDimension(record.form_route_id || [], "formRoute")) {
+    if (!matchesIncludeDimension(idsForKind(record, "formRoute"), "formRoute")) {
       continue;
     }
 
-    for (const id of record.ingredient_id || []) {
+    for (const id of idsForKind(record, "ingredient")) {
       const key = String(id);
       if (!state.selected.ingredient.include.has(key)) {
         availableIds.add(key);
@@ -349,15 +425,38 @@ function getAvailableIngredientExcludeOptions() {
   return state.ingredientOptions.filter((option) => availableIds.has(option.id));
 }
 
+function getAvailableVtmExcludeOptions() {
+  const availableIds = new Set(state.selected.vtm.exclude);
+
+  for (const record of state.vmpRecords) {
+    if (!matchesVmp(record)) {
+      continue;
+    }
+
+    if (!matchesIncludeDimension(idsForKind(record, "formRoute"), "formRoute")) {
+      continue;
+    }
+
+    for (const id of idsForKind(record, "vtm")) {
+      const key = String(id);
+      if (!state.selected.vtm.include.has(key)) {
+        availableIds.add(key);
+      }
+    }
+  }
+
+  return state.vtmOptions.filter((option) => availableIds.has(option.id));
+}
+
 function getAvailableFormRouteOptions() {
   const availableIds = new Set();
 
   for (const record of state.vmpRecords) {
-    if (!matchesIncludeDimension(record.ingredient_id || [], "ingredient")) {
+    if (!matchesVmp(record)) {
       continue;
     }
 
-    for (const id of record.form_route_id || []) {
+    for (const id of idsForKind(record, "formRoute")) {
       availableIds.add(String(id));
     }
   }
@@ -382,14 +481,10 @@ function addFilter(kind, mode) {
 }
 
 function removeFilter(kind, mode) {
-  if (kind === "ingredient" && mode === "include") {
-    return;
-  }
-
   state.activeFilters[filterKey(kind, mode)] = false;
   clearFilter(kind, mode);
   if (state.activeFilterWidget === filterKey(kind, mode)) {
-    state.activeFilterWidget = getVisibleFilterKeys()[0] || "ingredient:include";
+    state.activeFilterWidget = getVisibleFilterKeys()[0] || "";
   }
   updateViewFromState(true, kind);
 }
@@ -495,11 +590,12 @@ function isExcludedByDimension(ids, kind) {
 }
 
 function matchesVmp(vmp) {
-  return matchesIncludeDimension(vmp.ingredient_id || [], "ingredient");
+  return matchesIncludeDimension(idsForKind(vmp, "ingredient"), "ingredient")
+    && matchesIncludeDimension(idsForKind(vmp, "vtm"), "vtm");
 }
 
 function hasActiveFilters() {
-  return ["ingredient", "formRoute"].some((kind) => {
+  return FILTER_KINDS.some((kind) => {
     return (isFilterActive(kind, "include") && state.selected[kind].include.size)
       || (isFilterActive(kind, "exclude") && state.selected[kind].exclude.size);
   });
@@ -527,26 +623,36 @@ function buildResultTree(matches) {
         vmpGroup = {
           vmp: record,
           amps: state.ampsByVmpId.get(vmpId) || [],
-          ingredientExcluded: isExcludedByDimension(record.ingredient_id || [], "ingredient"),
-          formRouteExcluded: isExcludedByDimension(record.form_route_id || [], "formRoute"),
-          formRouteIncluded: matchesIncludeDimension(record.form_route_id || [], "formRoute"),
+          ingredientExcluded: isExcludedByDimension(idsForKind(record, "ingredient"), "ingredient"),
+          vtmExcluded: isExcludedByDimension(idsForKind(record, "vtm"), "vtm"),
+          formRouteExcluded: isExcludedByDimension(idsForKind(record, "formRoute"), "formRoute"),
+          formRouteIncluded: matchesIncludeDimension(idsForKind(record, "formRoute"), "formRoute"),
         };
         group.vmps.set(vmpId, vmpGroup);
       }
   }
 
   return [...ingredientGroups.values()]
-    .map((group) => ({
-      ...group,
-      vmps: [...group.vmps.values()]
+    .map((group) => {
+      const vmps = [...group.vmps.values()]
         .map((vmpGroup) => ({
           ...vmpGroup,
           amps: [...vmpGroup.amps].sort((a, b) => a.name.localeCompare(b.name)),
         }))
-        .sort((a, b) => a.vmp.name.localeCompare(b.vmp.name)),
-      allFormRouteUnmatched: isFilterActive("formRoute", "include")
-        && [...group.vmps.values()].every((vmpGroup) => !vmpGroup.formRouteIncluded),
-  }))
+        .sort((a, b) => a.vmp.name.localeCompare(b.vmp.name));
+
+      const allExcluded = vmps.length > 0 && vmps.every((vmpGroup) => {
+        return vmpGroup.ingredientExcluded || vmpGroup.vtmExcluded || vmpGroup.formRouteExcluded;
+      });
+      const allUnmatched = !allExcluded && vmps.length > 0 && vmps.every((vmpGroup) => !isMatchingVmpGroup(vmpGroup));
+
+      return {
+        ...group,
+        vmps,
+        allExcluded,
+        allUnmatched,
+      };
+    })
     .sort((a, b) => a.name.localeCompare(b.name));
 }
 
@@ -656,7 +762,7 @@ function closeVmpModal() {
 function createVmpRow(vmpGroup) {
   const row = document.createElement("tr");
   row.className = "result-row";
-  if (vmpGroup.ingredientExcluded || vmpGroup.formRouteExcluded) {
+  if (vmpGroup.ingredientExcluded || vmpGroup.vtmExcluded || vmpGroup.formRouteExcluded) {
     row.classList.add("is-excluded");
   }
   if (isFilterActive("formRoute", "include") && !vmpGroup.formRouteIncluded) {
@@ -687,9 +793,9 @@ function createVmpRow(vmpGroup) {
 function createIngredientRow(group) {
   const row = document.createElement("tr");
   row.className = "ingredient-row";
-  if (isExcludedByDimension(group.ingredientIds || [], "ingredient")) {
+  if (group.allExcluded) {
     row.classList.add("is-excluded");
-  } else if (group.allFormRouteUnmatched) {
+  } else if (group.allUnmatched) {
     row.classList.add("is-unmatched");
   }
 
@@ -741,7 +847,7 @@ function buildBnfRows(tree) {
 
       if (isMatchingVmpGroup(vmpGroup)) {
         row.hasMatch = true;
-      } else if (vmpGroup.ingredientExcluded || vmpGroup.formRouteExcluded) {
+      } else if (vmpGroup.ingredientExcluded || vmpGroup.vtmExcluded || vmpGroup.formRouteExcluded) {
         row.hasExcluded = true;
       } else {
         row.hasUnmatched = true;
@@ -781,6 +887,7 @@ function createBnfRow(bnfRow) {
 
 function isMatchingVmpGroup(vmpGroup) {
   return !vmpGroup.ingredientExcluded
+    && !vmpGroup.vtmExcluded
     && !vmpGroup.formRouteExcluded
     && (!isFilterActive("formRoute", "include") || vmpGroup.formRouteIncluded);
 }
@@ -809,10 +916,10 @@ function renderResults() {
   ui.resultsBnfWrap.hidden = state.display.resultsTab !== "bnf";
 
   if (!matches.length) {
-    ui.resultsSummary.textContent = state.display.resultsTab === "bnf" ? "0 BNF codes" : "0 matches";
+    ui.resultsSummary.textContent = "0 BNF codes / 0 VMPs / 0 AMPs";
     const row = document.createElement("tr");
     row.innerHTML = state.display.resultsTab === "bnf"
-      ? '<td class="empty py-3">No BNF codes match the current filters.</td>'
+      ? '<td colspan="2" class="empty py-3">No BNF codes match the current filters.</td>'
       : '<td colspan="2" class="empty py-3">No medications match the current filters.</td>';
     if (state.display.resultsTab === "bnf") {
       ui.resultsBnfBody.appendChild(row);
@@ -868,8 +975,8 @@ function renderResults() {
 }
 
 function wireEvents() {
-  for (const kind of ["ingredient", "formRoute"]) {
-    for (const mode of ["include", "exclude"]) {
+  for (const kind of FILTER_KINDS) {
+    for (const mode of FILTER_MODES) {
       ui[kind][`${mode}Group`].querySelector(".filter-header").addEventListener("click", (event) => {
         event.preventDefault();
       });
@@ -971,9 +1078,10 @@ function normalizeMedicationRecords(payload) {
 
 async function init() {
   try {
-    const [medications, ingredients, formRoutes, bnfCodes] = await Promise.all([
+    const [medications, ingredients, vtms, formRoutes, bnfCodes] = await Promise.all([
       loadJson("./medication.json"),
       loadJson("./ingredient.json"),
+      loadJson("./vtm.json"),
       loadJson("./form_route.json"),
       loadJson("./bnf.json"),
     ]);
@@ -993,12 +1101,16 @@ async function init() {
     state.ingredientOptions = ingredients
       .map((item) => ({ id: String(item.id), name: item.name, search: normalizeText(item.name) }))
       .sort((a, b) => a.name.localeCompare(b.name));
+    state.vtmOptions = vtms
+      .map((item) => ({ id: String(item.id), name: item.name, search: normalizeText(item.name) }))
+      .sort((a, b) => a.name.localeCompare(b.name));
     state.formRouteOptions = formRoutes
       .map((item) => ({ id: String(item.id), name: item.name, search: normalizeText(item.name) }))
       .sort((a, b) => a.name.localeCompare(b.name));
     state.bnfMap = new Map(bnfCodes.map((item) => [String(item.code), item.name]));
 
     state.ingredientMap = new Map(state.ingredientOptions.map((item) => [item.id, item.name]));
+    state.vtmMap = new Map(state.vtmOptions.map((item) => [item.id, item.name]));
     state.formRouteMap = new Map(state.formRouteOptions.map((item) => [item.id, item.name]));
     hydrateStateFromUrl();
     ui.showOnlyMatchingToggle.checked = state.display.showOnlyMatching;

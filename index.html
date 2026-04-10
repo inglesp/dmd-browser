@@ -9,7 +9,7 @@
 </head>
 <body>
   <div class="container-xxl py-4">
-    <h1 class="h2 mb-4">Search for medications by ingredient and form/route</h1>
+    <h1 class="h2 mb-4">Search for medications by ingredient, VTM and form/route</h1>
 
     <div class="row g-4 align-items-start">
       <section class="col-12 col-xl-4">
@@ -26,6 +26,7 @@
               <summary class="filter-header p-3">
                 <div class="filter-heading-row">
                   <h3 class="h5 mb-0">Ingredients</h3>
+                  <button class="filter-remove" type="button" data-remove-filter="ingredient:include" aria-label="Remove Ingredients filter">×</button>
                 </div>
                 <div class="filter-summary-values" id="summary-ingredient-include"></div>
                 <div class="filter-toggle-row" aria-hidden="true">
@@ -54,6 +55,42 @@
                 <label class="form-label text-uppercase fw-semibold small text-secondary-emphasis" for="ingredient-exclude-search">Ingredient exclusion</label>
                 <input class="form-control mb-2" id="ingredient-exclude-search" type="search" placeholder="Search ingredient list">
                 <select class="form-select" id="ingredient-exclude-picker" size="8" multiple></select>
+              </div>
+            </details>
+
+            <details class="filter-group" id="filter-vtm-include" hidden>
+              <summary class="filter-header p-3">
+                <div class="filter-heading-row">
+                  <h3 class="h5 mb-0">VTM</h3>
+                  <button class="filter-remove" type="button" data-remove-filter="vtm:include" aria-label="Remove VTM filter">×</button>
+                </div>
+                <div class="filter-summary-values" id="summary-vtm-include"></div>
+                <div class="filter-toggle-row" aria-hidden="true">
+                  <span class="filter-caret">&#9656;</span>
+                </div>
+              </summary>
+              <div class="p-3">
+                <label class="form-label text-uppercase fw-semibold small text-secondary-emphasis" for="vtm-include-search">VTM inclusion</label>
+                <input class="form-control mb-2" id="vtm-include-search" type="search" placeholder="Search VTM list">
+                <select class="form-select" id="vtm-include-picker" size="8" multiple></select>
+              </div>
+            </details>
+
+            <details class="filter-group" id="filter-vtm-exclude" hidden>
+              <summary class="filter-header p-3">
+                <div class="filter-heading-row">
+                  <h3 class="h5 mb-0">VTM (excluded)</h3>
+                  <button class="filter-remove" type="button" data-remove-filter="vtm:exclude" aria-label="Remove VTM (excluded) filter">×</button>
+                </div>
+                <div class="filter-summary-values" id="summary-vtm-exclude"></div>
+                <div class="filter-toggle-row" aria-hidden="true">
+                  <span class="filter-caret">&#9656;</span>
+                </div>
+              </summary>
+              <div class="p-3">
+                <label class="form-label text-uppercase fw-semibold small text-secondary-emphasis" for="vtm-exclude-search">VTM exclusion</label>
+                <input class="form-control mb-2" id="vtm-exclude-search" type="search" placeholder="Search VTM list">
+                <select class="form-select" id="vtm-exclude-picker" size="8" multiple></select>
               </div>
             </details>
 
