@@ -9,16 +9,16 @@
 </head>
 <body>
   <div class="container-xxl py-4">
-    <h1 class="h2 mb-4">Search for medications by ingredient, VTM and form/route</h1>
+    <h1 class="h2 mb-4">Search for medications by ingredient, VTM, BNF code and form/route</h1>
 
-    <div class="row g-4 align-items-start">
+    <div class="alert alert-success-subtle border-success-subtle mb-4" id="loading">Loading data...</div>
+    <div class="alert alert-danger d-none mb-4" id="error"></div>
+
+    <div class="row g-4 align-items-start" id="app-content" hidden>
       <section class="col-12 col-xl-4">
         <div class="card shadow-sm">
           <div class="card-body p-4">
           <h2 class="h4 mb-4">Filters</h2>
-
-          <div class="alert alert-success-subtle border-success-subtle mb-4" id="loading">Loading JSON data...</div>
-          <div class="alert alert-danger d-none mb-4" id="error"></div>
 
           <div class="d-grid gap-3" id="filters" hidden>
             <div class="filter-stack">
@@ -130,6 +130,67 @@
               </div>
             </details>
 
+            <details class="filter-group" id="filter-bnf-include" hidden>
+              <summary class="filter-header p-3">
+                <div class="filter-heading-row">
+                  <h3 class="h5 mb-0">BNF hierarchy</h3>
+                  <button class="filter-remove" type="button" data-remove-filter="bnf:include" aria-label="Remove BNF hierarchy filter">×</button>
+                </div>
+                <div class="filter-summary-values" id="summary-bnf-include"></div>
+                <div class="filter-toggle-row" aria-hidden="true">
+                  <span class="filter-caret">&#9656;</span>
+                </div>
+              </summary>
+              <div class="p-3">
+                <label class="form-label text-uppercase fw-semibold small text-secondary-emphasis" for="bnf-include-search">BNF hierarchy inclusion</label>
+                <input class="form-control mb-2" id="bnf-include-search" type="search" placeholder="Search BNF code or name">
+                <select class="form-select" id="bnf-include-picker" size="8" multiple></select>
+              </div>
+            </details>
+
+            <details class="filter-group" id="filter-bnf-exclude" hidden>
+              <summary class="filter-header p-3">
+                <div class="filter-heading-row">
+                  <h3 class="h5 mb-0">BNF hierarchy (excluded)</h3>
+                  <button class="filter-remove" type="button" data-remove-filter="bnf:exclude" aria-label="Remove BNF hierarchy exclusion filter">×</button>
+                </div>
+                <div class="filter-summary-values" id="summary-bnf-exclude"></div>
+                <div class="filter-toggle-row" aria-hidden="true">
+                  <span class="filter-caret">&#9656;</span>
+                </div>
+              </summary>
+              <div class="p-3">
+                <label class="form-label text-uppercase fw-semibold small text-secondary-emphasis" for="bnf-exclude-search">BNF hierarchy exclusion</label>
+                <input class="form-control mb-2" id="bnf-exclude-search" type="search" placeholder="Search BNF code or name">
+                <select class="form-select" id="bnf-exclude-picker" size="8" multiple></select>
+              </div>
+            </details>
+
+            <details class="filter-group" id="filter-generic-brand" hidden>
+              <summary class="filter-header p-3">
+                <div class="filter-heading-row">
+                  <h3 class="h5 mb-0">Generic/branded</h3>
+                  <button class="filter-remove" type="button" data-remove-filter="genericBrand" aria-label="Remove Generic/branded filter">×</button>
+                </div>
+                <div class="filter-summary-values" id="summary-generic-brand"></div>
+                <div class="filter-toggle-row" aria-hidden="true">
+                  <span class="filter-caret">&#9656;</span>
+                </div>
+              </summary>
+              <div class="p-3">
+                <fieldset class="radio-filter-group mb-0" id="generic-brand-options">
+                  <label class="radio-filter-option">
+                    <input type="radio" name="generic-brand" value="generic">
+                    <span>Generic</span>
+                  </label>
+                  <label class="radio-filter-option">
+                    <input type="radio" name="generic-brand" value="branded">
+                    <span>Branded</span>
+                  </label>
+                </fieldset>
+              </div>
+            </details>
+
             <div class="filter-add-row">
               <label class="form-label text-uppercase fw-semibold small text-secondary-emphasis mb-1" for="add-filter-select">Add filter</label>
               <select class="form-select" id="add-filter-select">
@@ -149,8 +210,9 @@
             <div class="results-title-block">
               <h2 class="h4 mb-0">Results</h2>
               <div class="results-tabs" role="tablist" aria-label="Result views">
-                <button class="results-tab is-active" id="results-tab-vmps" type="button" data-results-tab="vmps" role="tab" aria-selected="true">VMPs</button>
-                <button class="results-tab" id="results-tab-bnf" type="button" data-results-tab="bnf" role="tab" aria-selected="false">BNF codes</button>
+                <button class="results-tab is-active" id="results-tab-vmps-ingredient" type="button" data-results-tab="vmpsByIngredient" role="tab" aria-selected="true">VMPs by ingredient</button>
+                <button class="results-tab" id="results-tab-vmps-vtm" type="button" data-results-tab="vmpsByVtm" role="tab" aria-selected="false">VMPs by VTM</button>
+                <button class="results-tab" id="results-tab-bnf" type="button" data-results-tab="bnf" role="tab" aria-selected="false">BNF presentations</button>
               </div>
             </div>
             <div class="results-toggles">
@@ -161,6 +223,7 @@
             </div>
           </div>
           <p class="results-summary mb-3" id="results-summary" hidden></p>
+          <p class="results-summary mb-3" id="results-explanation" hidden></p>
           <div class="table-responsive" id="results-vmps-wrap" hidden>
             <table class="table results-table align-middle mb-0">
               <thead id="results-vmps-head">
@@ -174,12 +237,6 @@
           </div>
           <div class="table-responsive" id="results-bnf-wrap" hidden>
             <table class="table results-table align-middle mb-0">
-              <thead>
-                <tr>
-                  <th scope="col">BNF code</th>
-                  <th scope="col">Name</th>
-                </tr>
-              </thead>
               <tbody id="results-bnf-body"></tbody>
             </table>
           </div>
@@ -205,6 +262,10 @@
         <div class="details-section" id="details-modal-form-routes-section">
           <h3 class="details-section-title">Form / Route</h3>
           <div id="details-modal-form-routes"></div>
+        </div>
+        <div class="details-section" id="details-modal-brands-section" hidden>
+          <h3 class="details-section-title">Branded Presentations</h3>
+          <ul class="details-vmp-list" id="details-modal-brands"></ul>
         </div>
         <div class="details-section" id="details-modal-vmps-section" hidden>
           <h3 class="details-section-title">VMPs</h3>
